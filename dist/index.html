@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#08010d" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="description" content="Violet Hollow — a first-person folk horror ritual in a forest that remembers." />
+    <title>VIOLET HOLLOW</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307010b'/%3E%3Cpath d='M16 4l3.2 8.8L28 16l-8.8 3.2L16 28l-3.2-8.8L4 16l8.8-3.2z' fill='%23ff2047'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/assets/index-DZSpVEHH.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C1c7y96z.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Violet Hollow game view"></canvas>
+
+      <div id="boot" class="boot">
+        <div class="boot-mark">V / H</div>
+        <div class="boot-line"><span></span></div>
+        <p>GATHERING THE WOODS</p>
+      </div>
+
+      <section id="intro" class="intro" aria-label="Main menu">
+        <div class="intro-shade"></div>
+        <div class="intro-top">
+          <span class="eyebrow">A FOLK HORROR RITUAL</span>
+          <span class="intro-vol">VOL. I</span>
+        </div>
+        <div class="intro-center">
+          <p class="pre-title">THE WOODS REMEMBER</p>
+          <h1 class="title" data-text="VIOLET HOLLOW">VIOLET<br /><em>HOLLOW</em></h1>
+          <p class="lore">Four blood sigils were buried beneath the pines.<br />Something down there wants them back.</p>
+          <button id="startBtn" class="start-btn" type="button" aria-label="Start game">
+            <span class="start-btn-glow"></span>
+            <span class="start-btn-label">ENTER THE WOODS</span>
+            <span class="start-btn-sub">HEADPHONES RECOMMENDED</span>
+          </button>
+        </div>
+        <div class="intro-bottom">
+          <div class="control-row desktop-controls">
+            <span><b>WASD</b> MOVE</span>
+            <span><b>MOUSE</b> LOOK</span>
+            <span><b>F</b> FLASHLIGHT</span>
+            <span><b>E</b> CLAIM</span>
+            <span><b>SHIFT</b> RUN</span>
+          </div>
+          <div class="control-row touch-controls">
+            <span><b>LEFT THUMB</b> MOVE</span>
+            <span><b>DRAG</b> LOOK</span>
+            <span><b>HOLD</b> RUN</span>
+          </div>
+          <p class="content-note">Contains flashing lights and unsettling sounds.</p>
+        </div>
+      </section>
+
+      <div id="hud" class="hud" aria-hidden="true">
+        <div class="hud-grain"></div>
+
+        <header class="hud-top">
+          <div class="objective">
+            <span class="objective-kicker">RITUAL OF THE FOUR</span>
+            <div class="objective-line">
+              <span id="objectiveText">CLAIM THE BLOOD SIGILS</span>
+              <span id="sigilCount" class="sigil-count">0 / 4</span>
+            </div>
+            <div class="sigil-pips" id="sigilPips">
+              <i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="presence" id="presence">
+            <span class="presence-dot"></span>
+            <span id="presenceText">THE WOODS ARE LISTENING</span>
+          </div>
+          <div class="hud-actions">
+            <button id="soundBtn" class="icon-btn" type="button" aria-label="Toggle sound">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2-3.74v7.48A4.5 4.5 0 0 0 16.5 12zm-2-8.66v2.06a7 7 0 0 1 0 13.2v2.06a9 9 0 0 0 0-17.32z"/></svg>
+            </button>
+            <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div id="waypoint" class="waypoint">
+          <span class="waypoint-diamond"></span>
+          <span class="waypoint-label"><b id="waypointName">SIGIL</b><span id="waypointDist">14m</span></span>
+        </div>
+
+        <div id="reticle" class="reticle"><i></i></div>
+
+        <div id="interactWrap" class="interact-wrap">
+          <div id="interactPrompt" class="interact-prompt">
+            <span id="interactText">CLAIM SIGIL</span>
+            <span id="interactKey" class="interact-key">E</span>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div class="vitals">
+            <span class="vitals-label">BREATH</span>
+            <div class="stamina-track"><i id="staminaFill"></i></div>
+            <span id="batteryLabel" class="battery-label">LIGHT ON</span>
+          </div>
+          <div class="hint-line" id="hintLine">FOLLOW THE RED LIGHT</div>
+        </div>
+
+        <div id="touchControls" class="touch-controls-ui">
+          <div id="joystick" class="joystick" aria-label="Movement joystick">
+            <span class="joystick-ring"></span>
+            <span id="joystickKnob" class="joystick-knob"></span>
+            <span class="joystick-label">MOVE</span>
+          </div>
+          <div class="action-stack">
+            <button id="runBtn" class="action-btn run-btn" type="button" aria-label="Hold to run">
+              <span class="run-ring"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 5.5a2 2 0 1 1 4 0 2 2 0 0 1-4 0zM10 9l3.2-1.6 1.7 2.8 2.8 1.1-.7 2-3.2-1.2-1.6 2.2 2.6 2.1-.4 4.1-2.3-.2.3-2.7-3.2-2.6-1.7 3.4-2.2-.9L8.9 12l-.8-3H5.5V6.8h4.1z"/></svg>
+            </button>
+            <button id="flashBtn" class="action-btn flash-btn" type="button" aria-label="Toggle flashlight">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-1.2 5.2c-.1.5-.4.9-.8 1.2V19a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2v-9.6a2 2 0 0 1-.8-1.2L7 3zm2.2 2 .5 2h4.6l.5-2H9.2z"/></svg>
+            </button>
+            <button id="useBtn" class="action-btn use-btn" type="button" aria-label="Interact">
+              <span class="use-ring"></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="toast" class="toast"><span id="toastKicker">SIGIL CLAIMED</span><p id="toastText">The Hollow stirs.</p></div>
+        <div id="hitFlash" class="hit-flash"></div>
+        <div id="fearVignette" class="fear-vignette"></div>
+      </div>
+
+      <div id="pause" class="modal pause-modal">
+        <div class="modal-card">
+          <span class="modal-kicker">THE WOODS WAIT</span>
+          <h2>PAUSED</h2>
+          <p>Sound carries farther than you think.</p>
+          <button id="resumeBtn" class="ghost-btn" type="button">RETURN TO THE DARK</button>
+          <button id="quitBtn" class="text-btn" type="button">ABANDON RITUAL</button>
+        </div>
+      </div>
+
+      <div id="death" class="modal death-modal">
+        <div class="death-static"></div>
+        <div class="modal-card">
+          <span class="modal-kicker">THE RITUAL IS BROKEN</span>
+          <h2>THE HOLLOW<br /><em>TOOK YOU</em></h2>
+          <p>It wore your face for a while.</p>
+          <button id="retryBtn" class="ghost-btn" type="button">WAKE AGAIN</button>
+        </div>
+      </div>
+
+      <div id="win" class="modal win-modal">
+        <div class="win-rays"></div>
+        <div class="modal-card">
+          <span class="modal-kicker">THE FOUR ARE ONE</span>
+          <h2>THE HOLLOW<br /><em>IS SEALED</em></h2>
+          <p>Dawn will come. It always does. Eventually.</p>
+          <div class="win-stats">
+            <span>SIGILS <b>4 / 4</b></span>
+            <span>TIME <b id="winTime">00:00</b></span>
+          </div>
+          <button id="againBtn" class="ghost-btn" type="button">ENTER AGAIN</button>
+        </div>
+      </div>
+
+      <div id="rotateHint" class="rotate-hint">
+        <span>↻</span>
+        <p>TURN YOUR PHONE<br />FOR A WIDER VIEW</p>
+      </div>
+    </div>
+  </body>
+</html>
